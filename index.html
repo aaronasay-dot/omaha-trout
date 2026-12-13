@@ -4,55 +4,68 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Trout | Omaha Made</title>
-<meta name="claude:search" content="A mobile trout fishing guide for anglers based in Omaha, Nebraska. It lists stocked lakes near the metro with past and expected rainbow trout stocking dates on a month timeline, plus a checkable bucket list of Nebraska trout streams and lakes with details, and a short rules page. Navy and warm paper design with an Omaha Made pennant.">
+<meta name="claude:search" content="A mobile trout fishing guide for anglers based in Omaha, Nebraska. It lists stocked lakes near the metro with past and expected rainbow trout stocking dates on a month timeline, plus a checkable bucket list of Nebraska trout streams and lakes with details, and a short rules page. Rainbow trout palette of olive, sage, pink, pale blue and khaki with speckled spot textures and an Omaha Made pennant.">
 
 <meta name="description" content="Where to fish for trout from Omaha: stocked lakes near the metro, when they get stocked, and a Nebraska trout bucket list.">
-<meta name="theme-color" content="#14324a">
+<meta name="theme-color" content="#403F2D">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M6 10 L58 32 L6 54 Z' fill='%232877ae'/%3E%3Cpath d='M16 32c6-7 18-8 26 0-8 8-20 7-26 0z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23403F2D'/%3E%3Cpath d='M10 12 L58 32 L10 52 Z' fill='%23E68A8D'/%3E%3Cpath d='M16 32c6-7 18-8 26 0-8 8-20 7-26 0z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/600.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/800.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
 <style>
   :root{
-    --om-blue:#2877ae;
-    --navy:#14324a;
-    --ink:#1c2630;
-    --muted:#5d6b77;
-    --paper:#f5f2ea;
-    --card:#fffdf8;
-    --line:#e3ddd0;
-    --rainbow:#d4566e;
-    --olive:#6b7a3a;
-    --gold:#c99a2e;
+    /* Rainbow trout palette: back, flank, stripe, belly, underside */
+    --back:#403F2D;
+    --sage:#9AA390;
+    --stripe:#E68A8D;
+    --belly:#C3CFD5;
+    --khaki:#C0B282;
+    --om-blue:#7a3f43;        /* links: deep stripe rose for contrast */
+    --navy:#403F2D;           /* headings */
+    --ink:#2b2a1f;
+    --muted:#5f6455;
+    --paper:#e9eeee;
+    --card:#fbfaf5;
+    --line:#d3d8cf;
+    --rainbow:#E68A8D;
+    --olive:#403F2D;
+    --gold:#C0B282;
+    --spots:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='%2318170f'%3E%3Cellipse cx='12' cy='18' rx='2.6' ry='2'/%3E%3Cellipse cx='41' cy='9' rx='1.6' ry='1.3'/%3E%3Cellipse cx='66' cy='27' rx='3' ry='2.3' transform='rotate(25 66 27)'/%3E%3Cellipse cx='97' cy='14' rx='2' ry='1.6'/%3E%3Cellipse cx='126' cy='31' rx='2.6' ry='1.9'/%3E%3Cellipse cx='25' cy='52' rx='1.7' ry='1.4'/%3E%3Cellipse cx='54' cy='63' rx='2.4' ry='1.8' transform='rotate(-20 54 63)'/%3E%3Cellipse cx='86' cy='49' rx='1.5' ry='1.2'/%3E%3Cellipse cx='111' cy='66' rx='3.1' ry='2.2'/%3E%3Cellipse cx='8' cy='86' rx='2.2' ry='1.7'/%3E%3Cellipse cx='37' cy='97' rx='3' ry='2.1' transform='rotate(30 37 97)'/%3E%3Cellipse cx='71' cy='88' rx='1.8' ry='1.4'/%3E%3Cellipse cx='99' cy='104' rx='2.3' ry='1.8'/%3E%3Cellipse cx='131' cy='92' rx='1.6' ry='1.3'/%3E%3Cellipse cx='19' cy='127' rx='1.9' ry='1.5'/%3E%3Cellipse cx='58' cy='122' rx='2.7' ry='2' transform='rotate(-15 58 122)'/%3E%3Cellipse cx='88' cy='133' rx='1.5' ry='1.2'/%3E%3Cellipse cx='118' cy='124' rx='2.5' ry='1.9'/%3E%3C/g%3E%3C/svg%3E");
     --radius:16px;
     --display:"Fraunces", Georgia, serif;
     --body:"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   }
   *{box-sizing:border-box}
-  html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  html{background:var(--paper)}
+  body{margin:0;color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;position:relative;isolation:isolate}
+  body::before{content:"";position:fixed;inset:0;background:var(--spots);background-size:180px;opacity:.05;pointer-events:none;z-index:-1}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
   a{color:var(--om-blue)}
   button{font:inherit;color:inherit}
 
   /* Header */
-  .hero{background:var(--navy);color:#fff;padding:calc(env(safe-area-inset-top) + 18px) 20px 0;position:relative;overflow:hidden}
-  .hero::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-1px;height:46px;background:var(--paper);border-radius:50% 50% 0 0 / 100% 100% 0 0}
-  .brand{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;opacity:.9;text-decoration:none;color:#fff}
+  .hero{background:var(--spots),var(--back);background-size:150px,auto;color:#fff;padding:calc(env(safe-area-inset-top) + 18px) 20px 0;position:relative}
+  .brand{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;opacity:.92;text-decoration:none;color:#fff}
   .pennant{width:30px;height:20px;flex:none}
   .hero-inner{max-width:760px;margin:0 auto;position:relative;z-index:1}
-  h1{font-family:var(--display);font-weight:800;font-size:clamp(56px,16vw,96px);line-height:.9;margin:18px 0 8px;letter-spacing:-.02em}
-  h1 span{color:#8cc4ea}
-  .lede{font-size:17px;max-width:30em;margin:0 0 18px;color:#d9e6f0}
-  .now{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);padding:14px 16px;margin-bottom:70px;display:flex;gap:12px;align-items:flex-start}
-  .now .dot{width:10px;height:10px;border-radius:50%;background:var(--gold);margin-top:7px;flex:none;box-shadow:0 0 0 4px rgba(201,154,46,.25)}
+  h1{font-family:var(--display);font-weight:800;font-size:clamp(56px,16vw,96px);line-height:.9;margin:18px 0 8px;letter-spacing:-.02em;color:#f4f1e6}
+  h1 span{color:var(--stripe)}
+  .lede{font-size:17px;max-width:30em;margin:0 0 18px;color:#dcdfd3}
+  .now{background:rgba(64,63,45,.72);backdrop-filter:blur(2px);border:1px solid rgba(195,207,213,.22);border-radius:var(--radius);padding:14px 16px;margin-bottom:26px;display:flex;gap:12px;align-items:flex-start}
+  .now .dot{width:10px;height:10px;border-radius:50%;background:var(--stripe);margin-top:7px;flex:none;box-shadow:0 0 0 4px rgba(230,138,141,.25)}
   .now strong{display:block;font-size:15px}
-  .now p{margin:2px 0 0;font-size:14px;color:#d9e6f0}
+  .now p{margin:2px 0 0;font-size:14px;color:#dcdfd3}
+  /* The flank: back to stripe to belly, spots thinning out like the fish */
+  .flank{position:relative;height:74px;margin:0 -20px;background:linear-gradient(180deg,var(--back) 0%,#6f735c 16%,var(--sage) 30%,#d48e8c 42%,var(--stripe) 50%,#e7a7a9 58%,var(--belly) 72%,#c6c8b6 86%,var(--khaki) 100%)}
+  .flank::before{content:"";position:absolute;inset:0;background:var(--spots);background-size:150px;-webkit-mask-image:linear-gradient(180deg,#000 10%,rgba(0,0,0,.55) 55%,transparent 92%);mask-image:linear-gradient(180deg,#000 10%,rgba(0,0,0,.55) 55%,transparent 92%)}
+  .flank::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:26px;background:var(--paper);border-radius:60% 60% 0 0 / 100% 100% 0 0}
 
   /* Tabs */
-  .tabs{position:sticky;top:0;z-index:5;background:var(--paper);padding:10px 16px 8px;margin-top:-34px}
-  .tabs-inner{max-width:760px;margin:0 auto;display:flex;gap:6px;background:#e9e3d6;border-radius:999px;padding:4px}
+  .tabs{position:sticky;top:0;z-index:5;background:var(--paper);padding:8px 16px 8px}
+  .tabs-inner{max-width:760px;margin:0 auto;display:flex;gap:6px;background:#d9dfd6;border-radius:999px;padding:4px}
   .tab{flex:1;border:0;background:transparent;border-radius:999px;padding:10px 8px;font-weight:600;font-size:14px;cursor:pointer;color:var(--muted)}
   .tab[aria-selected="true"]{background:var(--card);color:var(--navy);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 
@@ -67,20 +80,20 @@
   .chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
 
   /* Cards */
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+  .card{background:var(--card);border:1px solid var(--line);box-shadow:0 1px 0 rgba(64,63,45,.06);border-radius:var(--radius);padding:16px;margin-bottom:12px}
   .card-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
   .card h3{font-family:var(--display);font-weight:600;font-size:20px;line-height:1.2;margin:0;color:var(--navy)}
   .place{color:var(--muted);font-size:14px;margin-top:2px}
-  .drive{font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap;background:#f0ebe0;border-radius:999px;padding:3px 9px}
+  .drive{font-size:13px;font-weight:600;color:#4b4630;white-space:nowrap;background:#ebe5cd;border-radius:999px;padding:3px 9px}
   .next{margin-top:12px;display:flex;align-items:center;gap:8px;font-size:15px}
   .next b{color:var(--navy)}
   .tag{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding:2px 7px;border-radius:6px}
-  .tag.est{background:#fbf0d7;color:#8a6412}
-  .tag.done{background:#e6eef5;color:var(--om-blue)}
+  .tag.est{background:#ebe5cd;color:#4b4630}
+  .tag.done{background:#dde5e9;color:#34454d}
 
   /* Timeline */
   .tl{margin-top:14px}
-  .tl-bar{position:relative;height:30px;border-radius:8px;background:repeating-linear-gradient(90deg,#f0ebe0 0 calc(100%/12 - 1px),#e3ddd0 calc(100%/12 - 1px) calc(100%/12))}
+  .tl-bar{position:relative;height:30px;border-radius:8px;background:repeating-linear-gradient(90deg,#e8ece7 0 calc(100%/12 - 1px),#d3d8cf calc(100%/12 - 1px) calc(100%/12))}
   .tl-season{position:absolute;top:0;bottom:0;border-radius:8px}
   .tl-dot{position:absolute;top:50%;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:var(--rainbow);border:2px solid var(--card)}
   .tl-dot.est{background:var(--card);border:2px dashed var(--rainbow)}
@@ -99,18 +112,18 @@
   .progress{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:14px}
   .progress-row{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}
   .progress-row b{font-family:var(--display);font-size:26px;color:var(--navy)}
-  .bar{height:8px;background:#ece6d9;border-radius:99px;margin-top:8px;overflow:hidden}
-  .bar div{height:100%;background:linear-gradient(90deg,var(--olive),var(--gold),var(--rainbow));border-radius:99px;transition:width .4s}
+  .bar{height:8px;background:#dde2da;border-radius:99px;margin-top:8px;overflow:hidden}
+  .bar div{height:100%;background:linear-gradient(90deg,var(--back),var(--sage),var(--stripe),var(--belly),var(--khaki));border-radius:99px;transition:width .4s}
   .bl{display:flex;gap:12px;align-items:flex-start}
   .check{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;margin-top:1px}
   .check svg{width:16px;height:16px;opacity:0}
-  .check[aria-checked="true"]{background:var(--olive);border-color:var(--olive)}
+  .check[aria-checked="true"]{background:var(--stripe);border-color:var(--stripe)}
   .check[aria-checked="true"] svg{opacity:1}
   .bl-body{flex:1;min-width:0}
   .card.fished h3{color:var(--muted)}
   .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-  .pill{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:#f0ebe0;color:var(--ink)}
-  .pill.species{background:#fbe5e9;color:#9c3045}
+  .pill{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:#e3e7df;color:var(--ink)}
+  .pill.species{background:#f8dcdd;color:#7a3f43}
   details{margin-top:10px}
   summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--om-blue);list-style:none}
   summary::-webkit-details-marker{display:none}
@@ -127,8 +140,8 @@
   .rules ul{margin:6px 0 0;padding-left:20px}
   .rules li{margin:4px 0}
 
-  footer{max-width:760px;margin:0 auto;padding:10px 20px calc(env(safe-area-inset-bottom) + 30px);color:var(--muted);font-size:13px;text-align:center}
-  footer .brand{color:var(--navy);justify-content:center;margin-bottom:6px}
+  footer{margin-top:20px;padding:34px 20px calc(env(safe-area-inset-bottom) + 34px);color:#dcdfd3;font-size:13px;text-align:center;background:var(--spots),var(--back);background-size:150px,auto;border-top:6px solid var(--stripe);box-shadow:0 -6px 0 var(--belly)}
+  footer .brand{color:#fff;justify-content:center;margin-bottom:6px}
 
   @media (min-width:700px){
     .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -141,13 +154,14 @@
 <header class="hero">
   <div class="hero-inner">
     <a class="brand" href="https://omahamade.com">
-      <svg class="pennant" viewBox="0 0 30 20" aria-hidden="true"><path d="M1 1 L29 10 L1 19 Z" fill="#2877ae"/><path d="M1 1 L29 10 L1 19 Z" fill="none" stroke="#8cc4ea" stroke-width="1.2"/></svg>
+      <svg class="pennant" viewBox="0 0 30 20" aria-hidden="true"><path d="M1 1 L29 10 L1 19 Z" fill="#E68A8D"/><path d="M1 1 L29 10 L1 19 Z" fill="none" stroke="#C3CFD5" stroke-width="1.2"/></svg>
       Omaha Made
     </a>
     <h1>Trout<span>.</span></h1>
     <p class="lede">Where to fish for trout from Omaha, when the stockers show up, and the Nebraska water worth the drive.</p>
     <div class="now" id="now"></div>
   </div>
+  <div class="flank" aria-hidden="true"></div>
 </header>
 
 <nav class="tabs" aria-label="Sections">
@@ -236,7 +250,7 @@
 
 <footer>
   <a class="brand" href="https://omahamade.com">
-    <svg class="pennant" viewBox="0 0 30 20" aria-hidden="true"><path d="M1 1 L29 10 L1 19 Z" fill="#2877ae"/></svg>
+    <svg class="pennant" viewBox="0 0 30 20" aria-hidden="true"><path d="M1 1 L29 10 L1 19 Z" fill="#E68A8D"/></svg>
     Omaha Made
   </a>
   Good things come from here.<br>
