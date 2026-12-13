@@ -114,6 +114,21 @@
   .stat .v{font-size:13px;color:var(--muted)}
   .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
   .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--back);color:#fff;font-weight:600;font-size:14px;text-decoration:none}
+  .btn{border:0;cursor:pointer}
+  .mapwrap{margin-top:12px}
+  .lmap{height:300px;border-radius:12px;overflow:hidden;background:#cfd6d0}
+  .maplegend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--muted);margin:8px 0 0}
+  .maplegend i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:5px}
+  .maplegend .ls{background:var(--stripe);border:2px solid #fff;box-shadow:0 0 0 1px var(--back)}
+  .maplegend .lp{background:var(--belly);border:2px solid var(--back)}
+  .maplegend .ld{background:#1f4e6b;border:2px solid #fff}
+  .maplegend .lc{border-radius:0;height:3px;width:16px;background:linear-gradient(90deg,#9fd0e8,#1f4e6b);vertical-align:3px}
+  .where{font-size:14px;margin:8px 0 0;color:var(--ink)}
+  .where b{color:var(--navy)}
+  .pin{width:18px;height:18px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+  .pin.start{background:#E68A8D}.pin.pier{background:#C3CFD5;border-color:#403F2D}.pin.deep{background:#1f4e6b}
+  .leaflet-tooltip.depthlbl{background:rgba(64,63,45,.82);color:#fff;border:0;border-radius:6px;padding:0 5px;font:600 11px/1.6 var(--body);box-shadow:none}
+  .leaflet-tooltip.depthlbl::before{display:none}
   .btn.ghost{background:transparent;color:var(--back);border:1.5px solid var(--back)}
   .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:-4px 0 14px}
   .legend i{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--rainbow);vertical-align:-1px;margin-right:5px}
@@ -278,67 +293,67 @@ const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov
 // who: "all" = anyone with a permit; "kids" = under 16, adults fishing with a child, and 62+
 // lat/lng are approximate, for "near me" sorting and directions
 const LAKES = [
-  {id:"kramer", name:"Kramer Lake", place:"American Heroes Park, Bellevue", drive:20, lat:41.1395, lng:-95.8837,
+  {id:"kramer", name:"Kramer Lake", place:"American Heroes Park, Bellevue", drive:20, lat:41.1397, lng:-95.8840, map:{z:17, marks:[{t:"start",ll:[41.13964,-95.88464],l:"Likely stocking spot: west shore by the parking lot and playground"},{t:"pier",ll:[41.13823,-95.88341],l:"Dock at the south end"}]},
     who:"all", acres:"7 acres", feats:["Family friendly"],
     s:[["2026-03-15",1800],["2026-03-29",1800],["2026-10-12",2000]],
     e:["2027-03-14","2027-03-28","2027-10-11"],
     tip:"North of Hwy 370 at the Missouri River bridge. The metro's biggest trout lake: two spring rounds and 2,000 fish in the fall."},
-  {id:"halleck", name:"Lake Halleck", place:"Halleck Park, Papillion", drive:25, lat:41.1533, lng:-96.0311,
+  {id:"halleck", name:"Lake Halleck", place:"Halleck Park, Papillion", drive:25, lat:41.1534, lng:-96.0316, map:{z:17, marks:[{t:"start",ll:[41.1532,-96.03279],l:"Likely stocking spot: west shore by the parking lot"}]},
     who:"all", acres:"4 acres", feats:["Family friendly","Bank fishing"],
     s:[["2026-03-15",1200],["2026-10-19",1200]],
     e:["2027-03-14","2027-10-18"],
     tip:"A walk-around lake in downtown Papillion, off Lincoln Street. Game and Parks holds summer family fishing nights here."},
-  {id:"gretna", name:"Gretna Crossing", place:"Gretna Crossing Park, Gretna", drive:25, lat:41.1307, lng:-96.2392,
+  {id:"gretna", name:"Gretna Crossing", place:"Gretna Crossing Park, Gretna", drive:25, lat:41.1194, lng:-96.2400, map:{z:18, marks:[{t:"start",ll:[41.11936,-96.24045],l:"Accessible fishing pier: start here"}]},
     who:"all", acres:"2 acres", feats:["Accessible pier"],
     s:[["2026-03-15",200],["2026-10-19",200]],
     e:["2027-03-14","2027-10-18"],
     tip:"Small pond in Gretna Crossing Park. Only 200 fish a round, so go the week they land."},
-  {id:"fontenelle", name:"Fontenelle Park Pond", place:"Fontenelle Park, North Omaha", drive:15, lat:41.2990, lng:-95.9770,
+  {id:"fontenelle", name:"Fontenelle Park Pond", place:"Fontenelle Park, North Omaha", drive:15, lat:41.2973, lng:-95.9828, map:{z:17, marks:[{t:"start",ll:[41.29785,-95.9839],l:"Likely stocking spot: north shore by the parking lot"}]},
     who:"kids", acres:"4 acres", feats:[],
     s:[["2026-10-12",400]],
     e:["2027-10-11"],
     tip:"Recently improved shoreline with a trail around the pond and plenty of places to fish from. Fall stocking only in 2026."},
-  {id:"benson", name:"Benson Park Pond", place:"Benson Park, Omaha", drive:15, lat:41.2976, lng:-96.0197,
+  {id:"benson", name:"Benson Park Pond", place:"Benson Park, Omaha", drive:15, lat:41.2978, lng:-96.0196, map:{z:17, marks:[{t:"start",ll:[41.29684,-96.01902],l:"Likely stocking spot: south end by the parking lot"},{t:"pier",ll:[41.2966,-96.01959],l:"Pier at the south end"}]},
     who:"kids", acres:"4 acres", feats:["Family friendly"],
     s:[["2026-10-12",700]],
     e:["2027-10-11"],
     tip:"Clean, open shoreline that's easy for kids. A bobber and a small piece of worm works. Fall stocking only in 2026."},
-  {id:"towl", name:"Towl Park Lake", place:"Towl Park, W. Center Rd and 93rd St, Omaha", drive:15, lat:41.2356, lng:-96.0580,
+  {id:"towl", name:"Towl Park Lake", place:"Towl Park, W. Center Rd and 93rd St, Omaha", drive:15, lat:41.2355, lng:-96.0589, map:{z:17, marks:[{t:"start",ll:[41.2347,-96.05857],l:"Likely stocking spot: south end by the parking lot off W. Center Rd"}]},
     who:"kids", acres:"1 acre", feats:[],
     s:[["2026-10-12",200]],
     e:["2027-10-11"],
     tip:"Small and scenic, and a good place to teach fly casting. Enter at the Paddock Road light. Fall stocking only in 2026."},
-  {id:"tworivers", name:"Two Rivers Trout Lake", place:"Two Rivers SRA (Lake No. 5), near Venice", drive:30, lat:41.2120, lng:-96.3480,
+  {id:"tworivers", name:"Two Rivers Trout Lake", place:"Two Rivers SRA (Lake No. 5), near Venice", drive:30, lat:41.2248, lng:-96.3561, map:{z:17, depth:true, marks:[{t:"deep",ll:[41.22455,-96.35554],l:"Deepest water, about 27 ft"}]},
     who:"all", acres:"Lake No. 5", feats:["Accessible fishing deck","No boats","Cabins and camping"],
     s:[["2025-03-08",7500,"2025 opener, 7,500+ stocked"]],
     e:["2027-03-13"], eLabel:"2027 opener (date TBA, usually early to mid-March)",
     tip:"Put-and-take lake with its own rules: $6 daily tag, 4 trout per tag, all trout kept. Best from April to early June."},
-  {id:"mahoney", name:"CenturyLink Lake", place:"Eugene T. Mahoney State Park, Ashland", drive:35, lat:41.0265, lng:-96.3170,
+  {id:"mahoney", name:"CenturyLink Lake", place:"Eugene T. Mahoney State Park, Ashland", drive:35, lat:41.0224, lng:-96.3056, dirQ:"CenturyLink Lake, Eugene T. Mahoney State Park, Ashland, NE", map:{z:16, note:"No depth map is published for CenturyLink Lake. Check the park map at the entrance for the lake and boat ramp."},
     who:"all", acres:"10 acres", feats:["Boat ramp","No-wake boating"],
     s:[["2026-03-08",1800],["2026-10-12",1200]],
     e:["2027-03-07","2027-10-11"],
     tip:"One of the first metro-area stockings each spring. Park entry permit needed."},
-  {id:"louisville", name:"Louisville SRA Lake 1A", place:"Louisville State Recreation Area", drive:35, lat:41.0040, lng:-96.1590,
+  {id:"louisville", name:"Louisville SRA Lake 1A", place:"Louisville State Recreation Area", drive:35, lat:41.0050, lng:-96.1644, dirQ:"Louisville State Recreation Area, Louisville, NE", map:{z:16, note:"Several lakes sit side by side here. Trout go in Lake 1A; check the park map at the entrance."},
     who:"all", acres:null, feats:["Camping","Hand-launch boats"],
     s:[["2026-03-15",500],["2026-10-19",500]],
     e:["2027-03-14","2027-10-18"],
     tip:"Trout go in Lake 1A. The accessible pier and restroom are on Lake 2. Park entry permit needed."},
-  {id:"weeping", name:"Weeping Water Pond 1", place:"Weeping Water", drive:40, lat:40.8690, lng:-96.1400,
+  {id:"weeping", name:"Weeping Water Pond 1", place:"Weeping Water", drive:40, lat:40.8694, lng:-96.1461, map:{z:17, marks:[{t:"start",ll:[40.86919,-96.1459],l:"Shoreline trail access between the two lobes"}]},
     who:"all", acres:"4 acres", feats:[],
     s:[["2026-03-15",750],["2026-10-19",750]],
     e:["2027-03-14","2027-10-18"],
     tip:"750 rainbows each spring and fall, a lot of fish for a small pond."},
-  {id:"fremont", name:"Fremont Lakes SRA No. 18", place:"Fremont", drive:45, lat:41.4420, lng:-96.5540,
+  {id:"fremont", name:"Fremont Lakes SRA No. 18", place:"Fremont", drive:45, lat:41.4382, lng:-96.5418, map:{z:17, depth:true, marks:[{t:"deep",ll:[41.4376,-96.54299],l:"Deepest water, about 18 ft"}]},
     who:"all", acres:null, feats:["Camping"],
     s:[["2026-03-22",2000],["2026-10-05",2000]],
     e:["2027-03-21","2027-10-04"],
     tip:"2,000 fish a round, and the earliest fall stocking in the area. Park entry permit needed."},
-  {id:"steinhart", name:"Steinhart Park East Pond", place:"Nebraska City", drive:50, lat:40.6830, lng:-95.8650,
+  {id:"steinhart", name:"Steinhart Park East Pond", place:"Nebraska City", drive:50, lat:40.6738, lng:-95.8747, dirQ:"Steinhart Park, Nebraska City, NE", map:{z:16, note:"Two ponds here; trout go in the east pond only."},
     who:"all", acres:"5 acres (two ponds)", feats:["Accessible"],
     s:[["2026-03-15",400],["2026-10-19",400]],
     e:["2027-03-14","2027-10-18"],
     tip:"Trout go in the east pond only."},
-  {id:"holmes", name:"Holmes Lake", place:"Holmes Park, Lincoln", drive:60, lat:40.7765, lng:-96.6165,
+  {id:"holmes", name:"Holmes Lake", place:"Holmes Park, Lincoln", drive:60, lat:40.7783, lng:-96.6329, map:{z:15, depth:true, marks:[{t:"deep",ll:[40.78281,-96.63418],l:"Deepest water, about 16 ft"}]},
     who:"all", acres:"100 acres", feats:[],
     s:[["2026-03-08",2500],["2026-03-15",800],["2026-10-12",2500]],
     e:["2027-03-07","2027-03-14","2027-10-11"],
@@ -498,6 +513,7 @@ function icsFor(l, d){
   return "data:text/calendar;charset=utf-8," + encodeURIComponent(body);
 }
 function renderLakes(){
+  if (maps) for (const k in maps){ try { maps[k].remove(); } catch(e){} delete maps[k]; }
   let list = LAKES.filter(l => whoFilter === "all" || (whoFilter === "open" ? l.who === "all" : l.who === "kids"));
   if (lakeSort === "drive") list.sort((a,b)=>a.drive-b.drive);
   if (lakeSort === "near" && here) list.sort((a,b)=>miles(here,a)-miles(here,b));
@@ -521,7 +537,7 @@ function renderLakes(){
       ...l.feats.map(f => `<span class="badge">${esc(f)}</span>`)
     ].join("");
     const nextTxt = nx ? (l.eLabel ? `March ${nx.getFullYear()} opener` : `Week of ${fmt(nx)}`) : "";
-    const dir = `https://www.google.com/maps/dir/?api=1&destination=${l.lat},${l.lng}`;
+    const dir = `https://www.google.com/maps/dir/?api=1&destination=${l.dirQ ? encodeURIComponent(l.dirQ) : l.lat + "," + l.lng}`;
     return `<article class="card">
       <div class="card-top"><div><h3>${esc(l.name)}</h3><div class="place">${esc(l.place)}</div></div><span class="drive">${dist}</span></div>
       <div class="badges">${badges}</div>
@@ -533,9 +549,11 @@ function renderLakes(){
         <div class="tl-months">${MONTHS.map(m=>`<span>${m[0]}</span>`).join("")}</div></div>
       <p class="note">${esc(l.tip)}</p>
       <div class="actions">
-        <a class="btn" href="${dir}" target="_blank" rel="noopener">Directions</a>
+        <button class="btn" type="button" data-map="${l.id}" aria-expanded="false">Where to fish</button>
+        <a class="btn ghost" href="${dir}" target="_blank" rel="noopener">Directions</a>
         ${nx && !l.eLabel ? `<a class="btn ghost" href="${icsFor(l, nx)}" download="trout-${l.id}.ics">Add to calendar</a>` : ""}
       </div>
+      <div class="mapwrap" id="map-${l.id}" hidden></div>
       <details><summary>Stocking history</summary><ul class="hist">${hist}</ul></details>
     </article>`;
   }).join("") : `<p class="sub">No lakes match that filter.</p>`;
@@ -565,6 +583,82 @@ document.getElementById("whoFilter").addEventListener("click", e => {
 });
 renderLakes();
 
+
+
+/* ---------- Lake maps ---------- */
+let leafletReady = null, geoData = null;
+var maps = {};
+function loadLeaflet(){
+  if (leafletReady) return leafletReady;
+  leafletReady = new Promise((res, rej) => {
+    const css = document.createElement("link"); css.rel = "stylesheet";
+    css.href = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"; document.head.appendChild(css);
+    const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";
+    s.onload = () => res(window.L); s.onerror = rej; document.head.appendChild(s);
+  });
+  return leafletReady;
+}
+async function loadGeo(){
+  if (geoData) return geoData;
+  try { geoData = await (await fetch("geo.json")).json(); } catch(e) { geoData = {}; }
+  return geoData;
+}
+const depthColor = (d, max) => { const t = Math.min(1, d / max); const a=[159,208,232], b=[31,78,107]; return `rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(",")})`; };
+async function openMap(id, wrap){
+  const l = LAKES.find(x => x.id === id);
+  const marks = (l.map && l.map.marks) || [];
+  const hasDepth = l.map && l.map.depth;
+  wrap.innerHTML = `<div class="lmap" id="lm-${id}"></div>
+    <div class="maplegend">
+      ${marks.some(m=>m.t==="start") ? '<span><i class="ls"></i>Start here</span>' : ""}
+      ${marks.some(m=>m.t==="pier") ? '<span><i class="lp"></i>Pier or dock</span>' : ""}
+      ${hasDepth ? '<span><i class="lc"></i>Depth lines (ft)</span><span><i class="ld"></i>Deepest water</span>' : ""}
+    </div>
+    <p class="where">${hasDepth
+      ? "<b>Depth map from Game and Parks.</b> Right after a stocking, start where the truck can reach the water. As the trout spread out, work the drop-offs where the depth lines bunch up, and go deeper on bright days and in summer."
+      : "<b>Right after a stocking, start at the stocking spot.</b> Catch rates drop the farther you get from it and the more days pass. After that, walk the bank and watch for rising fish."}
+      ${l.map && l.map.note ? " " + esc(l.map.note) : ""}</p>
+    ${marks.some(m=>m.t==="start") ? '<p class="note">"Likely stocking spot" is our best read of where the hatchery truck can reach the water. Game and Parks doesn\'t publish exact spots.</p>' : ""}`;
+  let L;
+  try { L = await loadLeaflet(); } catch(e) { document.getElementById("lm-"+id).textContent = "The map couldn't load. Check your connection."; return; }
+  const center = [l.lat, l.lng];
+  const m = L.map("lm-"+id, {scrollWheelZoom:false, attributionControl:true}).setView(center, (l.map && l.map.z) || 17);
+  L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+    {maxZoom:19, attribution:"Imagery &copy; Esri, Maxar, Earthstar Geographics"}).addTo(m);
+  const bounds = [];
+  if (hasDepth){
+    const g = (await loadGeo())[id];
+    if (g){
+      const max = Math.max(...g.lines.map(x=>x.d));
+      g.outline.forEach(o => { L.polyline(o, {color:"#C3CFD5", weight:2, opacity:.9}).addTo(m); o.forEach(p=>bounds.push(p)); });
+      g.lines.forEach(x => {
+        const pl = L.polyline(x.p, {color:depthColor(x.d,max), weight:2.2, opacity:.95}).addTo(m);
+        pl.bindTooltip(x.d + " ft", {sticky:true});
+      });
+      // one label per depth, on its longest line, skipping every other depth to keep it readable
+      const byDepth = {};
+      g.lines.forEach(x => { if (!byDepth[x.d] || x.p.length > byDepth[x.d].p.length) byDepth[x.d] = x; });
+      const depths = Object.keys(byDepth).map(Number).sort((a,b)=>a-b);
+      depths.forEach((d,i) => { if (i % 2 === 1 && d !== max) return; const x = byDepth[d];
+        L.tooltip({permanent:true, direction:"center", className:"depthlbl", interactive:false}).setLatLng(x.p[Math.floor(x.p.length/3)]).setContent(d + " ft").addTo(m); });
+    }
+  }
+  marks.forEach(k => {
+    const icon = L.divIcon({className:"", html:`<div class="pin ${k.t}"></div>`, iconSize:[18,18], iconAnchor:[9,9]});
+    L.marker(k.ll, {icon, title:k.l}).addTo(m).bindPopup(esc(k.l));
+    bounds.push(k.ll);
+  });
+  if (bounds.length > 1) m.fitBounds(bounds, {padding:[20,20], maxZoom:(l.map && l.map.z) || 17});
+  maps[id] = m;
+}
+document.getElementById("lakes").addEventListener("click", e => {
+  const b = e.target.closest("[data-map]"); if (!b) return;
+  const id = b.dataset.map, wrap = document.getElementById("map-" + id);
+  const open = wrap.hidden;
+  wrap.hidden = !open; b.setAttribute("aria-expanded", open); b.textContent = open ? "Hide map" : "Where to fish";
+  if (open && !maps[id]) openMap(id, wrap);
+  else if (open && maps[id]) setTimeout(() => maps[id].invalidateSize(), 50);
+});
 
 /* ---------- Bucket list ---------- */
 const KEY = "omahamade-trout-fished";
