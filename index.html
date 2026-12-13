@@ -51,9 +51,9 @@
   .brand{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;opacity:.92;text-decoration:none;color:#fff}
   .pennant{width:30px;height:20px;flex:none}
   .hero-inner{max-width:760px;margin:0 auto;position:relative;z-index:1}
-  h1{font-family:var(--display);font-weight:800;font-size:clamp(56px,16vw,96px);line-height:.9;margin:18px 0 8px;letter-spacing:-.02em;color:#f4f1e6}
+  h1{font-family:var(--display);font-weight:800;font-size:clamp(56px,16vw,96px);line-height:.9;margin:6px 0 8px;letter-spacing:-.02em;color:#f4f1e6}
   h1 span{color:var(--stripe)}
-  .lede{font-size:17px;max-width:30em;margin:0 0 18px;color:#dcdfd3}
+  .lede{font-size:17px;max-width:30em;margin:0 0 28px;color:#dcdfd3}
   .now{background:rgba(64,63,45,.72);backdrop-filter:blur(2px);border:1px solid rgba(195,207,213,.22);border-radius:var(--radius);padding:14px 16px;margin-bottom:26px;display:flex;gap:12px;align-items:flex-start}
   .now .dot{width:10px;height:10px;border-radius:50%;background:var(--stripe);margin-top:7px;flex:none;box-shadow:0 0 0 4px rgba(230,138,141,.25)}
   .now strong{display:block;font-size:15px}
@@ -102,7 +102,19 @@
   .hist{margin:12px 0 0;padding:0;list-style:none;font-size:14px}
   .hist li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px dashed var(--line)}
   .hist li span:last-child{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
-  .note{font-size:14px;color:var(--muted);margin:10px 0 0}
+  .note{font-size:14px;color:var(--muted);margin:12px 0 0}
+  .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .badge{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:#e3e7df;color:var(--ink)}
+  .badge.open{background:#dde5e9;color:#34454d}
+  .badge.kids{background:#f8dcdd;color:#7a3f43}
+  .stat-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .stat{background:#f1f3ee;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;min-width:0}
+  .stat .k{font-size:12px;font-weight:600;color:var(--muted)}
+  .stat b{font-family:var(--display);font-weight:600;font-size:19px;color:var(--navy);line-height:1.2;margin:2px 0}
+  .stat .v{font-size:13px;color:var(--muted)}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--back);color:#fff;font-weight:600;font-size:14px;text-decoration:none}
+  .btn.ghost{background:transparent;color:var(--back);border:1.5px solid var(--back)}
   .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:-4px 0 14px}
   .legend i{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--rainbow);vertical-align:-1px;margin-right:5px}
   .legend i.est{background:transparent;border:2px dashed var(--rainbow)}
@@ -153,13 +165,8 @@
 
 <header class="hero">
   <div class="hero-inner">
-    <a class="brand" href="https://omahamade.com">
-      <svg class="pennant" viewBox="0 0 30 20" aria-hidden="true"><path d="M1 1 L29 10 L1 19 Z" fill="#E68A8D"/><path d="M1 1 L29 10 L1 19 Z" fill="none" stroke="#C3CFD5" stroke-width="1.2"/></svg>
-      Omaha Made
-    </a>
     <h1>Trout<span>.</span></h1>
     <p class="lede">Where to fish for trout from Omaha, when the stockers show up, and the Nebraska water worth the drive.</p>
-    <div class="now" id="now"></div>
   </div>
   <div class="flank" aria-hidden="true"></div>
 </header>
@@ -175,11 +182,17 @@
 <main>
   <section id="near" role="tabpanel" aria-labelledby="t-near">
     <h2>Stocked near Omaha</h2>
-    <p class="sub">Game and Parks stocks 12-inch rainbows in metro ponds every spring and fall. Dates are the week a stocking was scheduled; 2027 dates are estimates based on the 2026 schedule.</p>
+    <p class="sub">Game and Parks stocks 12-inch rainbows in metro ponds every spring and fall. Dates are the week a stocking was scheduled; 2027 dates are estimates based on the 2026 schedule. Some city ponds are only for kids under 16, adults fishing with a kid, and anglers 62 and up.</p>
     <div class="controls" id="lakeSort">
-      <button class="chip" data-sort="drive" aria-pressed="true">Closest</button>
+      <button class="chip" data-sort="drive" aria-pressed="true">Closest to Omaha</button>
+      <button class="chip" data-sort="near" aria-pressed="false">Near me</button>
       <button class="chip" data-sort="next" aria-pressed="false">Next stocking</button>
       <button class="chip" data-sort="fish" aria-pressed="false">Most fish</button>
+    </div>
+    <div class="controls" id="whoFilter">
+      <button class="chip" data-who="all" aria-pressed="true">All lakes</button>
+      <button class="chip" data-who="open" aria-pressed="false">Open to all ages</button>
+      <button class="chip" data-who="kids" aria-pressed="false">Kids and 62+ ponds</button>
     </div>
     <div class="legend"><span><i></i>Stocked</span><span><i class="est"></i>Expected</span><span><i class="today"></i>Today</span></div>
     <div id="lakes"></div>
@@ -262,59 +275,74 @@
 const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 
 // s = stocked (week of), e = expected (estimate from 2026 pattern)
+// who: "all" = anyone with a permit; "kids" = under 16, adults fishing with a child, and 62+
+// lat/lng are approximate, for "near me" sorting and directions
 const LAKES = [
-  {id:"kramer", name:"Kramer Lake", place:"American Heroes Park, Bellevue", drive:20,
+  {id:"kramer", name:"Kramer Lake", place:"American Heroes Park, Bellevue", drive:20, lat:41.1395, lng:-95.8837,
+    who:"all", acres:"7 acres", feats:["Family friendly"],
     s:[["2026-03-15",1800],["2026-03-29",1800],["2026-10-12",2000]],
     e:["2027-03-14","2027-03-28","2027-10-11"],
-    note:"The metro's biggest trout lake: two spring rounds and 2,000 fish in the fall."},
-  {id:"halleck", name:"Lake Halleck", place:"Halleck Park, Papillion", drive:25,
+    tip:"North of Hwy 370 at the Missouri River bridge. The metro's biggest trout lake: two spring rounds and 2,000 fish in the fall."},
+  {id:"halleck", name:"Lake Halleck", place:"Halleck Park, Papillion", drive:25, lat:41.1533, lng:-96.0311,
+    who:"all", acres:"4 acres", feats:["Family friendly","Bank fishing"],
     s:[["2026-03-15",1200],["2026-10-19",1200]],
     e:["2027-03-14","2027-10-18"],
-    note:"Stocked spring and fall with 1,200 rainbows each time."},
-  {id:"gretna", name:"Gretna Crossing", place:"Gretna Crossing Park, Gretna", drive:25,
+    tip:"A walk-around lake in downtown Papillion, off Lincoln Street. Game and Parks holds summer family fishing nights here."},
+  {id:"gretna", name:"Gretna Crossing", place:"Gretna Crossing Park, Gretna", drive:25, lat:41.1307, lng:-96.2392,
+    who:"all", acres:"2 acres", feats:["Accessible pier"],
     s:[["2026-03-15",200],["2026-10-19",200]],
     e:["2027-03-14","2027-10-18"],
-    note:"Small stockings, so go the week they land."},
-  {id:"fontenelle", name:"Fontenelle Park Pond", place:"Fontenelle Park, North Omaha", drive:15,
+    tip:"Small pond in Gretna Crossing Park. Only 200 fish a round, so go the week they land."},
+  {id:"fontenelle", name:"Fontenelle Park Pond", place:"Fontenelle Park, North Omaha", drive:15, lat:41.2990, lng:-95.9770,
+    who:"kids", acres:"4 acres", feats:[],
     s:[["2026-10-12",400]],
     e:["2027-10-11"],
-    note:"Fall stocking only in 2026."},
-  {id:"benson", name:"Benson Park Pond", place:"Benson Park, Omaha", drive:15,
+    tip:"Recently improved shoreline with a trail around the pond and plenty of places to fish from. Fall stocking only in 2026."},
+  {id:"benson", name:"Benson Park Pond", place:"Benson Park, Omaha", drive:15, lat:41.2976, lng:-96.0197,
+    who:"kids", acres:"4 acres", feats:["Family friendly"],
     s:[["2026-10-12",700]],
     e:["2027-10-11"],
-    note:"Fall stocking only in 2026."},
-  {id:"towl", name:"Towl Park Lake", place:"Towl Park, Omaha", drive:15,
+    tip:"Clean, open shoreline that's easy for kids. A bobber and a small piece of worm works. Fall stocking only in 2026."},
+  {id:"towl", name:"Towl Park Lake", place:"Towl Park, W. Center Rd and 93rd St, Omaha", drive:15, lat:41.2356, lng:-96.0580,
+    who:"kids", acres:"1 acre", feats:[],
     s:[["2026-10-12",200]],
     e:["2027-10-11"],
-    note:"Fall stocking only in 2026."},
-  {id:"tworivers", name:"Two Rivers Trout Lake", place:"Two Rivers SRA (Lake No. 5), near Venice", drive:30,
+    tip:"Small and scenic, and a good place to teach fly casting. Enter at the Paddock Road light. Fall stocking only in 2026."},
+  {id:"tworivers", name:"Two Rivers Trout Lake", place:"Two Rivers SRA (Lake No. 5), near Venice", drive:30, lat:41.2120, lng:-96.3480,
+    who:"all", acres:"Lake No. 5", feats:["Accessible fishing deck","No boats","Cabins and camping"],
     s:[["2025-03-08",7500,"2025 opener, 7,500+ stocked"]],
     e:["2027-03-13"], eLabel:"2027 opener (date TBA, usually early to mid-March)",
-    note:"Put-and-take trout lake with its own rules: $6 daily tag, 4 trout per tag, all trout kept. Best from April to early June."},
-  {id:"mahoney", name:"CenturyLink Lake", place:"Eugene T. Mahoney State Park, Ashland", drive:35,
+    tip:"Put-and-take lake with its own rules: $6 daily tag, 4 trout per tag, all trout kept. Best from April to early June."},
+  {id:"mahoney", name:"CenturyLink Lake", place:"Eugene T. Mahoney State Park, Ashland", drive:35, lat:41.0265, lng:-96.3170,
+    who:"all", acres:"10 acres", feats:["Boat ramp","No-wake boating"],
     s:[["2026-03-08",1800],["2026-10-12",1200]],
     e:["2027-03-07","2027-10-11"],
-    note:"One of the first metro-area stockings each spring."},
-  {id:"louisville", name:"Louisville SRA Lake 1A", place:"Louisville State Recreation Area", drive:35,
+    tip:"One of the first metro-area stockings each spring. Park entry permit needed."},
+  {id:"louisville", name:"Louisville SRA Lake 1A", place:"Louisville State Recreation Area", drive:35, lat:41.0040, lng:-96.1590,
+    who:"all", acres:null, feats:["Camping","Hand-launch boats"],
     s:[["2026-03-15",500],["2026-10-19",500]],
     e:["2027-03-14","2027-10-18"],
-    note:"500 rainbows each spring and fall."},
-  {id:"weeping", name:"Weeping Water Pond 1", place:"Weeping Water", drive:40,
+    tip:"Trout go in Lake 1A. The accessible pier and restroom are on Lake 2. Park entry permit needed."},
+  {id:"weeping", name:"Weeping Water Pond 1", place:"Weeping Water", drive:40, lat:40.8690, lng:-96.1400,
+    who:"all", acres:"4 acres", feats:[],
     s:[["2026-03-15",750],["2026-10-19",750]],
     e:["2027-03-14","2027-10-18"],
-    note:"750 rainbows each spring and fall."},
-  {id:"fremont", name:"Fremont Lakes SRA No. 18", place:"Fremont", drive:45,
+    tip:"750 rainbows each spring and fall, a lot of fish for a small pond."},
+  {id:"fremont", name:"Fremont Lakes SRA No. 18", place:"Fremont", drive:45, lat:41.4420, lng:-96.5540,
+    who:"all", acres:null, feats:["Camping"],
     s:[["2026-03-22",2000],["2026-10-05",2000]],
     e:["2027-03-21","2027-10-04"],
-    note:"2,000 fish a round, and the earliest fall stocking in the area."},
-  {id:"steinhart", name:"Steinhart Park East Pond", place:"Nebraska City", drive:50,
+    tip:"2,000 fish a round, and the earliest fall stocking in the area. Park entry permit needed."},
+  {id:"steinhart", name:"Steinhart Park East Pond", place:"Nebraska City", drive:50, lat:40.6830, lng:-95.8650,
+    who:"all", acres:"5 acres (two ponds)", feats:["Accessible"],
     s:[["2026-03-15",400],["2026-10-19",400]],
     e:["2027-03-14","2027-10-18"],
-    note:"400 rainbows each spring and fall."},
-  {id:"holmes", name:"Holmes Lake", place:"Holmes Park, Lincoln", drive:60,
+    tip:"Trout go in the east pond only."},
+  {id:"holmes", name:"Holmes Lake", place:"Holmes Park, Lincoln", drive:60, lat:40.7765, lng:-96.6165,
+    who:"all", acres:"100 acres", feats:[],
     s:[["2026-03-08",2500],["2026-03-15",800],["2026-10-12",2500]],
     e:["2027-03-07","2027-03-14","2027-10-11"],
-    note:"Worth the hour: 3,300 rainbows in spring 2026 and 2,500 in the fall."}
+    tip:"Worth the hour: 3,300 rainbows in spring 2026 and 2,500 in the fall."}
 ];
 
 const SPOTS = [
@@ -446,54 +474,97 @@ function lastFor(lake){
   return past[0] || null;
 }
 
-/* ---------- Now banner ---------- */
-(function(){
-  const m = TODAY.getMonth();
-  let title, body;
-  if (m >= 10 || m === 0) { title = "Between stockings"; body = "Fall stockings wrapped up in October. Holdover rainbows are still in the metro ponds; fish open water or safe ice. Next round: spring, starting mid-February."; }
-  else if (m === 1) { title = "Spring stocking is starting"; body = "The first spring trout go in around mid-February out west. Metro ponds usually follow in March."; }
-  else if (m >= 2 && m <= 3) { title = "Spring stocking season"; body = "Metro ponds and Two Rivers get their trout in March. Check the schedule below and go the week they land."; }
-  else if (m >= 4 && m <= 7) { title = "Warm-water months"; body = "Stocked pond trout don't last in summer heat. Head for Lake Ogallala, the North Platte weirs, or the spring creeks."; }
-  else { title = "Fall stocking season"; body = "Metro ponds usually get rainbows in mid-October. Go the week they land."; }
-  document.getElementById("now").innerHTML = `<span class="dot"></span><div><strong>${esc(title)}</strong><p>${esc(body)}</p></div>`;
-})();
-
 /* ---------- Near Omaha ---------- */
 let lakeSort = "drive";
+let here = null; // {lat,lng} once the visitor shares location
+let whoFilter = "all";
+const DAY = 864e5;
+const miles = (a,b) => { const R=3958.8, r=x=>x*Math.PI/180; const dLat=r(b.lat-a.lat), dLng=r(b.lng-a.lng); const h=Math.sin(dLat/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dLng/2)**2; return 2*R*Math.asin(Math.sqrt(h)); };
+const ago = d => { const n = Math.round((TODAY - d)/DAY); if (n < 1) return "this week"; if (n < 14) return n + " days ago"; if (n < 60) return Math.round(n/7) + " weeks ago"; return Math.round(n/30.4) + " months ago"; };
+const until = d => { const n = Math.round((d - TODAY)/DAY); if (n < 14) return "in " + n + " days"; if (n < 60) return "in about " + Math.round(n/7) + " weeks"; return "in about " + Math.round(n/30.4) + " months"; };
+const WHO = {all:"Open to all", kids:"Kids, adults with kids, 62+"};
+function icsFor(l, d){
+  const ymd = x => x.getFullYear() + String(x.getMonth()+1).padStart(2,"0") + String(x.getDate()).padStart(2,"0");
+  const end = new Date(d.getTime() + 7*DAY);
+  const body = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Omaha Made//Trout//EN","BEGIN:VEVENT",
+    "UID:" + l.id + "-" + ymd(d) + "@trout.omahamade.com",
+    "DTSTAMP:" + ymd(TODAY) + "T120000Z",
+    "DTSTART;VALUE=DATE:" + ymd(d), "DTEND;VALUE=DATE:" + ymd(end),
+    "SUMMARY:Trout stocking (est.): " + l.name,
+    "DESCRIPTION:Estimated from the 2026 Game and Parks schedule. Check outdoornebraska.gov trout stocking reports before you go.",
+    "LOCATION:" + l.name + "\\, " + l.place,
+    "BEGIN:VALARM","TRIGGER:-P3D","ACTION:DISPLAY","DESCRIPTION:Trout stocking coming up","END:VALARM",
+    "END:VEVENT","END:VCALENDAR"].join("\r\n");
+  return "data:text/calendar;charset=utf-8," + encodeURIComponent(body);
+}
 function renderLakes(){
-  const list = [...LAKES];
+  let list = LAKES.filter(l => whoFilter === "all" || (whoFilter === "open" ? l.who === "all" : l.who === "kids"));
   if (lakeSort === "drive") list.sort((a,b)=>a.drive-b.drive);
+  if (lakeSort === "near" && here) list.sort((a,b)=>miles(here,a)-miles(here,b));
   if (lakeSort === "next") list.sort((a,b)=>(nextFor(a)||Infinity)-(nextFor(b)||Infinity));
   if (lakeSort === "fish") list.sort((a,b)=>b.s.reduce((t,x)=>t+(x[0].startsWith("2026")?x[1]:0),0)-a.s.reduce((t,x)=>t+(x[0].startsWith("2026")?x[1]:0),0));
   const todayPct = dayFrac(TODAY)*100;
-  document.getElementById("lakes").innerHTML = list.map(l => {
+  document.getElementById("lakes").innerHTML = list.length ? list.map(l => {
     const nx = nextFor(l), last = lastFor(l);
+    const dist = here ? `~${Math.round(miles(here,l))} mi` : `~${l.drive} min`;
     const dots = [
       ...l.s.filter(x=>x[0].startsWith("2026")).map(x => `<span class="tl-dot" style="left:${dayFrac(parse(x[0]))*100}%" title="Week of ${fmt(parse(x[0]))}: ${num(x[1])}"></span>`),
-      ...l.e.filter(d => !l.s.some(x => { const a=parse(x[0]), b=parse(d); return x[0].startsWith("2026") && Math.abs(dayFrac(a)-dayFrac(b))<0.01; })).map(d => `<span class="tl-dot est" style="left:${dayFrac(parse(d))*100}%" title="Expected ${fmt(parse(d))}"></span>`)
+      ...l.e.filter(d => !l.s.some(x => x[0].startsWith("2026") && Math.abs(dayFrac(parse(x[0]))-dayFrac(parse(d)))<0.01)).map(d => `<span class="tl-dot est" style="left:${dayFrac(parse(d))*100}%" title="Expected ${fmt(parse(d))}"></span>`)
     ].join("");
     const hist = [
       ...l.s.map(x => `<li><span>${x[2] ? esc(x[2]) : "Week of " + fmt(parse(x[0]))}</span><span>${num(x[1])} trout</span></li>`),
       ...l.e.map(d => `<li><span>${l.eLabel ? esc(l.eLabel) : "Week of " + fmt(parse(d))} <span class="tag est">est.</span></span><span>expected</span></li>`)
     ].join("");
+    const badges = [
+      `<span class="badge ${l.who === "kids" ? "kids" : "open"}">${esc(WHO[l.who])}</span>`,
+      l.acres ? `<span class="badge">${esc(l.acres)}</span>` : "",
+      ...l.feats.map(f => `<span class="badge">${esc(f)}</span>`)
+    ].join("");
+    const nextTxt = nx ? (l.eLabel ? `March ${nx.getFullYear()} opener` : `Week of ${fmt(nx)}`) : "";
+    const dir = `https://www.google.com/maps/dir/?api=1&destination=${l.lat},${l.lng}`;
     return `<article class="card">
-      <div class="card-top"><div><h3>${esc(l.name)}</h3><div class="place">${esc(l.place)}</div></div><span class="drive">~${l.drive} min</span></div>
-      <div class="next">${nx ? `<span class="tag est">Next</span><span><b>${l.eLabel ? "March " + nx.getFullYear() + " opener" : "Week of " + fmt(nx)}</b> (est.)</span>` : ""}</div>
-      ${last ? `<div class="place" style="margin-top:4px">Last stocked: week of ${fmt(last.d)}, ${num(last.n)} rainbows</div>` : ""}
+      <div class="card-top"><div><h3>${esc(l.name)}</h3><div class="place">${esc(l.place)}</div></div><span class="drive">${dist}</span></div>
+      <div class="badges">${badges}</div>
+      <div class="stat-row">
+        ${last ? `<div class="stat"><span class="k">Last stocked</span><b>${ago(last.d)}</b><span class="v">${num(last.n)} trout, week of ${fmt(last.d, false)}${last.d.getFullYear() !== TODAY.getFullYear() ? ", " + last.d.getFullYear() : ""}</span></div>` : ""}
+        ${nx ? `<div class="stat"><span class="k">Next (est.)</span><b>${until(nx)}</b><span class="v">${esc(nextTxt)}</span></div>` : ""}
+      </div>
       <div class="tl" aria-hidden="true"><div class="tl-bar">${dots}<span class="tl-today" style="left:${todayPct}%"></span></div>
         <div class="tl-months">${MONTHS.map(m=>`<span>${m[0]}</span>`).join("")}</div></div>
-      <details><summary>Stocking history</summary><ul class="hist">${hist}</ul><p class="note">${esc(l.note)}</p>
-        <div class="links"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(l.name + ", " + l.place + ", NE")}" target="_blank" rel="noopener">Map</a></div></details>
+      <p class="note">${esc(l.tip)}</p>
+      <div class="actions">
+        <a class="btn" href="${dir}" target="_blank" rel="noopener">Directions</a>
+        ${nx && !l.eLabel ? `<a class="btn ghost" href="${icsFor(l, nx)}" download="trout-${l.id}.ics">Add to calendar</a>` : ""}
+      </div>
+      <details><summary>Stocking history</summary><ul class="hist">${hist}</ul></details>
     </article>`;
-  }).join("");
+  }).join("") : `<p class="sub">No lakes match that filter.</p>`;
 }
 document.getElementById("lakeSort").addEventListener("click", e => {
   const b = e.target.closest(".chip"); if (!b) return;
-  lakeSort = b.dataset.sort;
-  document.querySelectorAll("#lakeSort .chip").forEach(c => c.setAttribute("aria-pressed", c === b));
+  const pick = b.dataset.sort;
+  const setPressed = () => document.querySelectorAll("#lakeSort .chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.sort === lakeSort));
+  if (pick === "near") {
+    const done = () => { lakeSort = "near"; setPressed(); renderLakes(); };
+    if (here) return done();
+    if (!navigator.geolocation) { b.textContent = "Location unavailable"; return; }
+    b.textContent = "Finding you...";
+    navigator.geolocation.getCurrentPosition(
+      p => { here = {lat:p.coords.latitude, lng:p.coords.longitude}; b.textContent = "Near me"; done(); },
+      () => { b.textContent = "Location off"; setTimeout(()=>{ b.textContent = "Near me"; }, 2500); },
+      {enableHighAccuracy:false, timeout:10000, maximumAge:600000});
+    return;
+  }
+  lakeSort = pick; setPressed(); renderLakes();
+});
+document.getElementById("whoFilter").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  whoFilter = b.dataset.who;
+  document.querySelectorAll("#whoFilter .chip").forEach(c => c.setAttribute("aria-pressed", c === b));
   renderLakes();
 });
 renderLakes();
+
 
 /* ---------- Bucket list ---------- */
 const KEY = "omahamade-trout-fished";
